@@ -20,6 +20,7 @@
 * 演示地址【Vue2 + element-ui】：<http://dashboard.yudao.iocoder.cn>
 * 启动文档：<https://doc.iocoder.cn/quick-start/>
 * 视频教程：<https://doc.iocoder.cn/video/>
+* goldpankit地址：<http://goldpankit.com/space/service/install?space=yudao&service=ruoyi-vue-pro-springboot2&major=2>
 
 ## 🐰 版本说明
 
