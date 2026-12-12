@@ -1473,6 +1473,7 @@ CREATE TABLE `pay_channel` (
   `fee_rate` double DEFAULT NULL COMMENT '渠道费率，单位：百分比',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
   `app_id` bigint DEFAULT NULL COMMENT '应用编号 关联 {@link PayAppDO#getId()}',
+  `config` text COMMENT '支付渠道配置',
   `creator` varchar(64) DEFAULT '',
   `create_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `updater` varchar(64) DEFAULT '',
