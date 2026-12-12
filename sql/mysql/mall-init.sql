@@ -8,7 +8,6 @@
 -- ============================================================
 
 CREATE TABLE `product_category` (
-  `p_a_r_e_n_t__i_d__n_u_l_l` bigint DEFAULT NULL COMMENT '父分类编号 - 根分类',
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `parent_id` bigint DEFAULT NULL COMMENT '父分类编号',
   `name` varchar(128) DEFAULT NULL COMMENT '分类名称',
@@ -25,8 +24,6 @@ CREATE TABLE `product_category` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `product_property` (
-  `i_d__d_e_f_a_u_l_t` bigint DEFAULT NULL COMMENT 'SPU 单规格时，默认属性 id',
-  `n_a_m_e__d_e_f_a_u_l_t` varchar(255) DEFAULT NULL COMMENT 'SPU 单规格时，默认属性名字',
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `name` varchar(128) DEFAULT NULL COMMENT '名称',
   `remark` varchar(500) DEFAULT NULL COMMENT '备注',
@@ -40,8 +37,6 @@ CREATE TABLE `product_property` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `product_property_value` (
-  `i_d__d_e_f_a_u_l_t` bigint DEFAULT NULL COMMENT 'SPU 单规格时，默认属性值 id',
-  `n_a_m_e__d_e_f_a_u_l_t` varchar(255) DEFAULT NULL COMMENT 'SPU 单规格时，默认属性值名字',
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `property_id` bigint DEFAULT NULL COMMENT '属性项的编号 关联 {@link ProductPropertyDO#getId()}',
   `name` varchar(128) DEFAULT NULL COMMENT '名称',
@@ -56,7 +51,6 @@ CREATE TABLE `product_property_value` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `product_comment` (
-  `n_i_c_k_n_a_m_e__a_n_o_n_y_m_o_u_s` varchar(255) DEFAULT NULL COMMENT '默认匿名昵称',
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `user_id` bigint DEFAULT NULL COMMENT '评价人的用户编号 关联 MemberUserDO 的 id 编号',
   `user_nickname` varchar(128) DEFAULT NULL COMMENT '评价人名称',
@@ -744,7 +738,6 @@ CREATE TABLE `promotion_combination_activity` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `promotion_combination_record` (
-  `h_e_a_d__i_d__g_r_o_u_p` bigint DEFAULT NULL COMMENT '团长编号 - 团长',
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `activity_id` bigint DEFAULT NULL COMMENT '拼团活动编号 关联 {@link CombinationActivityDO#getId()}',
   `combination_price` int DEFAULT NULL COMMENT '拼团商品单价 冗余 {@link CombinationProductDO#getCombinationPrice()}',
@@ -897,8 +890,6 @@ CREATE TABLE `promotion_coupon` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `promotion_coupon_template` (
-  `t_a_k_e__l_i_m_i_t__c_o_u_n_t__m_a_x` int DEFAULT NULL COMMENT '领取数量 - 不限制',
-  `t_o_t_a_l__c_o_u_n_t__m_a_x` int DEFAULT NULL COMMENT '发放数量 - 不限制',
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `name` varchar(128) DEFAULT NULL COMMENT '优惠劵名',
   `description` text DEFAULT NULL COMMENT '优惠券说明',
