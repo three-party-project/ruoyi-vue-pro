@@ -230,8 +230,6 @@ CREATE TABLE `trade_order_item` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `trade_order_log` (
-  `u_s_e_r__t_y_p_e__s_y_s_t_e_m` int DEFAULT NULL COMMENT '用户类型 - 系统 例如说：Job 自动过期订单时，通过系统自动操作',
-  `u_s_e_r__i_d__s_y_s_t_e_m` bigint DEFAULT NULL COMMENT '用户编号 - 系统',
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `user_id` bigint DEFAULT NULL COMMENT '用户编号 关联 AdminUserDO 的 id 字段、或者 MemberUserDO 的 id 字段',
   `user_type` int DEFAULT NULL COMMENT '用户类型 枚举 {@link UserTypeEnum}',
@@ -250,7 +248,6 @@ CREATE TABLE `trade_order_log` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE `trade_order` (
-  `l_o_g_i_s_t_i_c_s__i_d__n_u_l_l` bigint DEFAULT NULL COMMENT '发货物流公司编号 - 空（无需发货）',
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '编号',
   `no` varchar(64) DEFAULT NULL COMMENT '订单流水号 例如说，1146347329394184195',
   `type` int DEFAULT NULL COMMENT '订单类型 枚举 {@link TradeOrderTypeEnum}',
