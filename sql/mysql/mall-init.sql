@@ -1579,3 +1579,18 @@ CREATE TABLE `pay_refund` (
   `tenant_id` bigint NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ===================== 支付演示初始化 =====================
+-- demo 支付应用（PayDemoOrderServiceImpl 固定使用 appKey="demo"）+ mock 模拟支付渠道
+-- 新库导入本文件后即可直接走通「接入示例」的支付/退款全流程，无需手工创建
+INSERT INTO `pay_app` (`id`, `app_key`, `name`, `status`, `remark`, `order_notify_url`, `refund_notify_url`,
+    `transfer_notify_url`, `creator`, `create_time`, `updater`, `update_time`, `deleted`, `tenant_id`)
+VALUES (1, 'demo', 'demo 示例应用', 0, '支付接入示例',
+    'http://127.0.0.1:48080/admin-api/pay/demo-order/notify',
+    'http://127.0.0.1:48080/admin-api/pay/demo-order/refund-notify',
+    NULL, '1', NOW(), '1', NOW(), b'0', 1);
+
+INSERT INTO `pay_channel` (`id`, `code`, `status`, `fee_rate`, `remark`, `app_id`, `config`,
+    `creator`, `create_time`, `updater`, `update_time`, `deleted`, `tenant_id`)
+VALUES (1, 'mock', 0, 0, '模拟支付', 1, '{"key":"mock"}',
+    '1', NOW(), '1', NOW(), b'0', 1);
